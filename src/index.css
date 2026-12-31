@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #121024;
+  }
+}
+
+/* Custom subtle glassmorphism helpers */
+.glass-panel {
+  background: rgba(20, 16, 40, 0.56);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 36px rgba(8, 6, 20, 0.35);
+}
+
+.glass-panel-light {
+  background: rgba(255, 250, 244, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(244, 198, 180, 0.45);
+  box-shadow: 0 24px 70px rgba(15, 10, 32, 0.48);
+}
+
+/* Gentle scrollbar for modals */
+.custom-scroll {
+  -webkit-overflow-scrolling: touch;
+}
+
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+/* Hide scrollbars cleanly on swipeable mobile pill strips */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Safe-area padding helper for notched phones */
+.safe-hud-padding {
+  padding-top: max(0.65rem, env(safe-area-inset-top));
+  padding-right: max(0.65rem, env(safe-area-inset-right));
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  padding-left: max(0.65rem, env(safe-area-inset-left));
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(190, 130, 120, 0.35);
+  border-radius: 999px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(190, 130, 120, 0.55);
+}
+
+/* Paper grain texture tint for the love letter */
+.letter-paper {
+  background:
+    radial-gradient(circle at 12% 10%, rgba(255, 228, 214, 0.55), transparent 46%),
+    radial-gradient(circle at 88% 88%, rgba(253, 212, 188, 0.4), transparent 48%),
+    linear-gradient(180deg, #fffaf5 0%, #fdf2e9 100%);
+}
